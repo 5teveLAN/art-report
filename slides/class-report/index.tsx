@@ -508,17 +508,92 @@ const P12: Page = () => (
 
 const P13: Page = () => (
   <Frame title={"04 文物溯源"}>
-    <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <Shot src={linYurenArtifact} alt={"S__82583574"} maxHeight={700} />
-    </div>
+    <Two media={<Shot src={linYurenArtifact} alt={"唐代墓室壁畫 樹下仕女圖"} maxHeight={700} />}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 18,
+          fontSize: 25,
+          lineHeight: 1.7,
+          color: ink.soft,
+        }}
+      >
+        <p
+          style={{
+            margin: 0,
+            fontSize: 30,
+            fontWeight: 700,
+            lineHeight: 1.4,
+            color: 'var(--osd-accent)',
+          }}
+        >
+          {"唐代墓室壁畫〈樹下仕女圖〉"}
+        </p>
+        <p style={{ margin: 0 }}>
+          {
+            "畫面中央是一株小樹和一方石頭，左右各站一位盛裝仕女，是唐代墓室壁畫常見的「樹下仕女」構圖。這類壁畫畫在墓室或墓道的牆面上，用來重現墓主人生前的生活場景。"
+          }
+        </p>
+        <p style={{ margin: 0 }}>
+          {
+            "左側仕女梳高髻，穿紅色窄袖長裙、外罩綠色半臂，肩披帔帛，手握長柄扇；右側仕女同樣梳高髻，著紅衣綠裙，舉起一把長柄團扇。兩人的衣紋以流暢的長線條勾出，裙襬垂墜、帔帛飄動。"
+          }
+        </p>
+        <p style={{ margin: 0 }}>
+          {
+            "唐代女性流行高腰長裙、窄袖短襦與披帛，配色常以紅、綠大面積對比；畫工先以墨線定形再上礦物顏料，因此歷經千年仍看得到清楚的線條與色塊，也成為研究唐代服飾與貴族生活的重要材料。"
+          }
+        </p>
+        <p style={{ margin: 0, fontSize: 20, color: ink.muted }}>
+          {"＊名稱與墓別待補：目前依畫面內容暫稱〈樹下仕女圖〉。"}
+        </p>
+      </div>
+    </Two>
   </Frame>
 );
 
 const P14: Page = () => (
   <Frame title={"05 仿古說明"}>
-    <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <Shot src={linYurenFacsimile} alt={"S__82583575"} maxHeight={700} />
-    </div>
+    <Two media={<Shot src={linYurenFacsimile} alt={"樹下仕女圖 鉛筆臨摹"} maxHeight={700} />}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 18,
+          fontSize: 25,
+          lineHeight: 1.7,
+          color: ink.soft,
+        }}
+      >
+        <p
+          style={{
+            margin: 0,
+            fontSize: 30,
+            fontWeight: 700,
+            lineHeight: 1.4,
+            color: 'var(--osd-accent)',
+          }}
+        >
+          {"臨摹做法與心得"}
+        </p>
+        <p style={{ margin: 0 }}>
+          {
+            "我臨摹 04 的〈樹下仕女圖〉：先在紙上抓出整體構圖，兩個人物一左一右，中間留給小樹與石頭，再依比例定出頭身與長裙的長度。"
+          }
+        </p>
+        <p style={{ margin: 0 }}>
+          {
+            "原作以毛筆線條與礦物顏料完成，我只有鉛筆，所以把重點放在線條與姿態：臉部簡化成橢圓，高髻幾筆帶過，長裙用長線條一路拉到地面，試著做出裙襬垂墜的重量感；原本的紅綠對比只能用深淺區分前後。"
+          }
+        </p>
+        <p style={{ margin: 0 }}>
+          {
+            "畫完才發現最難的是比例與衣紋。原畫線條一筆到底、粗細有變化，我畫的線容易斷，裙褶也偏生硬。這次臨摹讓我更具體看到唐代人物畫「以線造型」的功力。"
+          }
+        </p>
+      </div>
+    </Two>
   </Frame>
 );
 

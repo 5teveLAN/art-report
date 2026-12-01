@@ -1,0 +1,59 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      # GitHub Pages 會把網站掛在 /<repo>/ 底下，但 build 產物用的是絕對路徑
+      # （/assets/...），不設 base 會整站白畫面。
+      - name: Point base at the Pages sub-path
+        run: |
+          sed -i "s#OpenSlideConfig = {};#OpenSlideConfig = { base: '/${GITHUB_REPOSITORY#*/}/' };#" open-slide.config.ts
+          grep -q "base: '/" open-slide.config.ts || { echo "::error::base 沒設進去，open-slide.config.ts 格式可能變了"; exit 1; }
+          grep base open-slide.config.ts
+
+      - run: npm run build
+
+      # Pages 不支援 SPA rewrite；直接開 /s/class-report 或重新整理時靠 404.html
+      # 回到 index.html，再由 React Router 接手。
+      - name: SPA fallback
+        run: cp dist/index.html dist/404.html
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

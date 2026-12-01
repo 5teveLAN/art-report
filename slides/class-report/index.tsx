@@ -9,8 +9,8 @@ import baoBichenCalligraphy from "./assets/bao-bichen-calligraphy.png";
 import songHuizongAutumn from "./assets/song-huizong-autumn.png";
 import linYurenArtifact from "./assets/lin-yuren-artifact.jpg";
 import linYurenFacsimile from "./assets/lin-yuren-facsimile.jpg";
-import keDing from "./assets/ke-ding.jpg";
-import keDingFacsimile from "./assets/ke-ding-facsimile.jpg";
+import keWunv from "./assets/ke-wunv.jpg";
+import keWunvFacsimile from "./assets/ke-wunv-facsimile.jpg";
 import keVase from "./assets/ke-vase.jpg";
 import guo1 from "./assets/guo-01.jpg";
 import guo2 from "./assets/guo-02.jpg";
@@ -592,18 +592,20 @@ const P20: Page = () => (
 
 const P21: Page = () => (
   <Frame title={"04 文物溯源"}>
-    <Two media={<Shot src={keDing} alt={"S__89628749"} maxHeight={700} />}>
+    <Two media={<Shot src={keWunv} alt={"唐代壁畫 李晦墓舞女圖"} maxHeight={700} />}>
       <div
         style={{
           display: 'flex',
           flexDirection: 'column',
-          gap: 22,
-          fontSize: 34,
+          gap: 20,
+          fontSize: 25,
           lineHeight: 1.7,
           whiteSpace: 'pre-line',
         }}
       >
-          <p style={{ margin: 0 }}>{"名稱：為中國古代青銅禮器「鼎」\n時代：商代晚期至西周早期，約西元前十三至十一世紀大小：高約 20-40公分\n此器為三足雙耳圓鼎，是中國青銅禮器中最具代表性的形式之一。鼎在古代不僅是炊煮器具，更是權力與地位的象徵，常用於祭祀、宴饗等重要場合。自商代以來，青銅器的鑄造技術已達到高度成熟，採用分鑄法（陶範鑄造），使器物能呈現精細且繁複的紋飾。\n器身所見的主要紋樣為典型的饕餮紋，其特徵為對稱的獸面圖案，強調眼、角與療牙，象徵神秘與威嚴，常見於商周青銅禮器。這顃紋飾被認為與古代宗教信仰、祖先崇拜密切相關，具有辟邪與溝通神靈的意涵。\n此外，器物表面可見綠色銅鏽（銅綠），為長時間氧化形成的自然現象，也反映其歷史年代久遠。整體造型厚重穩定，比例嚴謹，展現出當時禮制文化與工藝美學的結合。"}</p>
+          <p style={{ margin: 0, fontSize: 30, fontWeight: 700, color: 'var(--osd-accent)' }}>{"唐代壁畫／李晦墓舞女圖"}</p>
+          <p style={{ margin: 0 }}>{"李晦墓舞女圖不僅呈現唐代舞女的外貌與服飾，也反映當時貴族社會對樂舞文化的重視。圖中舞女頭梳小髻，身穿紅色窄袖長衫、桔黃色半臂與白色長裙，肩披綠色帔帛，整體色彩鮮明，展現唐代服飾的華麗與多樣性。從姿態來看，舞女身體微傾、腰肢輕扭，雙臂上舉，並利用袖子與帔帛的飄動呈現舞蹈的節奏與動感，顯示唐代藝術家對人物動態與身體線條的細緻描繪。"}</p>
+          <p style={{ margin: 0 }}>{"此外，舞女圖位於貴族墓葬之中，與侍女、內侍、牽馬及列戟等圖像共同構成墓主人的地下生活空間。這些圖像不只是裝飾，也可能象徵墓主人生前的身份、生活與死後仍享有侍從與娛樂的願望。因此，舞女圖除了具有藝術價值，也能作為研究唐代貴族生活、服飾文化、樂舞藝術及社會階層的重要資料。"}</p>
       </div>
     </Two>
   </Frame>
@@ -611,21 +613,9 @@ const P21: Page = () => (
 
 const P22: Page = () => (
   <Frame title={"05 仿古說明"}>
-    <Two media={<Shot src={keDingFacsimile} alt={"S__89628754"} maxHeight={700} />}>
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 22,
-          fontSize: 34,
-          lineHeight: 1.7,
-          whiteSpace: 'pre-line',
-        }}
-      >
-          <p style={{ margin: 0 }}>{"作品名：鼎"}</p>
-          <p style={{ margin: 0 }}>{"本作品以商代至西周青銅鼎為靈感，透過對稱構圖與線條描繪，呈現器物的穩定與莊重。紋飾參考饕餮紋，並加以簡化轉化，使傳統圖樣展現現代視覺效果，表現對古代文化的再詮釋。"}</p>
-      </div>
-    </Two>
+    <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <Shot src={keWunvFacsimile} alt={"舞女圖 仿古"} maxHeight={700} />
+    </div>
   </Frame>
 );
 

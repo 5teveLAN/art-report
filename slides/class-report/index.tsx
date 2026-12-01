@@ -11,6 +11,15 @@ import linYurenArtifact from "./assets/lin-yuren-artifact.jpg";
 import linYurenFacsimile from "./assets/lin-yuren-facsimile.jpg";
 import keDing from "./assets/ke-ding.jpg";
 import keDingFacsimile from "./assets/ke-ding-facsimile.jpg";
+import keVase from "./assets/ke-vase.jpg";
+import guo1 from "./assets/guo-01.jpg";
+import guo2 from "./assets/guo-02.jpg";
+import guo3 from "./assets/guo-03.jpg";
+import guo4 from "./assets/guo-04.jpg";
+import guo5 from "./assets/guo-05.jpg";
+import guo6 from "./assets/guo-06.jpg";
+import guo7 from "./assets/guo-07.jpg";
+import guo8 from "./assets/guo-08.jpg";
 import xuCoin from "./assets/xu-coin.png";
 import xuMuralMaids from "./assets/xu-mural-maids.png";
 import liJadeBeast from "./assets/li-jade-beast.png";
@@ -562,21 +571,22 @@ const P19Divider: Page = () => (
 
 const P20: Page = () => (
   <Frame title={"03 拍賣模擬"}>
-    <div
-      aria-hidden
-      style={{
-        position: 'absolute',
-        right: -20,
-        bottom: -80,
-        fontSize: 420,
-        fontWeight: 800,
-        lineHeight: 1,
-        letterSpacing: '-0.04em',
-        color: '#f1e9da',
-      }}
-    >
-      03
-    </div>
+    <Two media={<Shot src={keVase} alt={"錦上添花金絲瓶"} maxHeight={700} />}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 24,
+          fontSize: 34,
+          lineHeight: 1.7,
+          whiteSpace: 'pre-line',
+        }}
+      >
+          <p style={{ margin: 0 }}>{"拍賣品：錦上添花金絲瓶\n來源：家傳"}</p>
+          <p style={{ margin: 0 }}>{"立體粉花盛開在白瓷上（錦上添花），搭配優雅的金色勾邊。"}</p>
+          <p style={{ margin: 0 }}>{"起標價：1000\n估價：NT$ 10,000"}</p>
+      </div>
+    </Two>
   </Frame>
 );
 
@@ -1071,145 +1081,30 @@ const P43Divider: Page = () => (
   </div>
 );
 
-const P44: Page = () => (
-  <Frame title={"03 拍賣模擬"}>
-    <div
-      aria-hidden
+const FullImg = ({ src }: { src: string }) => (
+  <div style={fill}>
+    <img
+      src={src}
+      alt="郭哲旭 期末報告"
       style={{
         position: 'absolute',
-        right: -20,
-        bottom: -80,
-        fontSize: 420,
-        fontWeight: 800,
-        lineHeight: 1,
-        letterSpacing: '-0.04em',
-        color: '#f1e9da',
+        inset: 0,
+        width: '100%',
+        height: '100%',
+        objectFit: 'cover',
       }}
-    >
-      03
-    </div>
-  </Frame>
+    />
+  </div>
 );
 
-const P45: Page = () => (
-  <Frame title={"04 文物溯源"}>
-    <div
-      aria-hidden
-      style={{
-        position: 'absolute',
-        right: -20,
-        bottom: -80,
-        fontSize: 420,
-        fontWeight: 800,
-        lineHeight: 1,
-        letterSpacing: '-0.04em',
-        color: '#f1e9da',
-      }}
-    >
-      04
-    </div>
-  </Frame>
-);
-
-const P46: Page = () => (
-  <Frame title={"05 仿古說明"}>
-    <div
-      aria-hidden
-      style={{
-        position: 'absolute',
-        right: -20,
-        bottom: -80,
-        fontSize: 420,
-        fontWeight: 800,
-        lineHeight: 1,
-        letterSpacing: '-0.04em',
-        color: '#f1e9da',
-      }}
-    >
-      05
-    </div>
-  </Frame>
-);
-
-const P47: Page = () => (
-  <Frame title={"06 故宮走讀"}>
-    <div
-      aria-hidden
-      style={{
-        position: 'absolute',
-        right: -20,
-        bottom: -80,
-        fontSize: 420,
-        fontWeight: 800,
-        lineHeight: 1,
-        letterSpacing: '-0.04em',
-        color: '#f1e9da',
-      }}
-    >
-      06
-    </div>
-  </Frame>
-);
-
-const P48: Page = () => (
-  <Frame title={"07 課程回顧"}>
-    <div
-      aria-hidden
-      style={{
-        position: 'absolute',
-        right: -20,
-        bottom: -80,
-        fontSize: 420,
-        fontWeight: 800,
-        lineHeight: 1,
-        letterSpacing: '-0.04em',
-        color: '#f1e9da',
-      }}
-    >
-      07
-    </div>
-  </Frame>
-);
-
-const P49: Page = () => (
-  <Frame title={"08 自主學習／包弼臣"}>
-    <div
-      aria-hidden
-      style={{
-        position: 'absolute',
-        right: -20,
-        bottom: -80,
-        fontSize: 420,
-        fontWeight: 800,
-        lineHeight: 1,
-        letterSpacing: '-0.04em',
-        color: '#f1e9da',
-      }}
-    >
-      08
-    </div>
-  </Frame>
-);
-
-const P50: Page = () => (
-  <Frame title={"09 自主學習／畫家、作品"}>
-    <div
-      aria-hidden
-      style={{
-        position: 'absolute',
-        right: -20,
-        bottom: -80,
-        fontSize: 420,
-        fontWeight: 800,
-        lineHeight: 1,
-        letterSpacing: '-0.04em',
-        color: '#f1e9da',
-      }}
-    >
-      09
-    </div>
-  </Frame>
-);
+const G1: Page = () => <FullImg src={guo1} />;
+const G2: Page = () => <FullImg src={guo2} />;
+const G3: Page = () => <FullImg src={guo3} />;
+const G4: Page = () => <FullImg src={guo4} />;
+const G5: Page = () => <FullImg src={guo5} />;
+const G6: Page = () => <FullImg src={guo6} />;
+const G7: Page = () => <FullImg src={guo7} />;
+const G8: Page = () => <FullImg src={guo8} />;
 
 const P51Divider: Page = () => (
   <div
@@ -1426,13 +1321,14 @@ export default [
   P41,
   P42,
   P43Divider,
-  P44,
-  P45,
-  P46,
-  P47,
-  P48,
-  P49,
-  P50,
+  G1,
+  G2,
+  G3,
+  G4,
+  G5,
+  G6,
+  G7,
+  G8,
   P51Divider,
   P52,
   P53,

@@ -12,16 +12,11 @@ import linYurenFacsimile from "./assets/lin-yuren-facsimile.jpg";
 import keWunv from "./assets/ke-wunv.jpg";
 import keWunvFacsimile from "./assets/ke-wunv-facsimile.jpg";
 import keGugong1 from "./assets/ke-gugong-01.jpg";
-import keGugong2 from "./assets/ke-gugong-02.jpg";
 import keGugong3 from "./assets/ke-gugong-03.jpg";
 import keGugong4 from "./assets/ke-gugong-04.jpg";
 import keGugong5 from "./assets/ke-gugong-05.jpg";
-import keGugong6 from "./assets/ke-gugong-06.jpg";
 import keVase from "./assets/ke-vase.jpg";
-import guo1 from "./assets/guo-01.jpg";
-import guo2 from "./assets/guo-02.jpg";
 import guo3 from "./assets/guo-03.jpg";
-import guo4 from "./assets/guo-04.jpg";
 import guo5 from "./assets/guo-05.jpg";
 import guo6 from "./assets/guo-06.jpg";
 import guo7 from "./assets/guo-07.jpg";
@@ -177,6 +172,68 @@ const Two = ({ media, children }: { media: ReactNode; children: ReactNode }) => 
       {media}
     </div>
     <div>{children}</div>
+  </div>
+);
+
+const Crop = ({
+  src,
+  alt,
+  region,
+  width,
+  height,
+}: {
+  src: string;
+  alt: string;
+  region: { x: number; y: number; w: number; h: number };
+  width: number;
+  height: number;
+}) => {
+  // 來源圖皆為 1920×1080，用固定倍率放大後以負偏移裁出需要的區塊。
+  const k = Math.max(width / region.w, height / region.h);
+  const left = -(region.x + (region.w - width / k) / 2) * k;
+  const top = -(region.y + (region.h - height / k) / 2) * k;
+  return (
+    <div
+      style={{
+        position: 'relative',
+        width,
+        height,
+        overflow: 'hidden',
+        borderRadius: 4,
+        boxShadow: '0 18px 44px -20px rgba(60, 40, 25, 0.55)',
+        background: ink.panel,
+      }}
+    >
+      <img
+        src={src}
+        alt={alt}
+        style={{
+          position: 'absolute',
+          left,
+          top,
+          width: 1920 * k,
+          height: 1080 * k,
+          maxWidth: 'none',
+          maxHeight: 'none',
+        }}
+      />
+    </div>
+  );
+};
+
+const Note = ({ heading, body }: { heading: string; body: string }) => (
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+    <div
+      style={{
+        fontSize: 28,
+        fontWeight: 700,
+        letterSpacing: '0.02em',
+        color: 'var(--osd-accent)',
+      }}
+    >
+      {heading}
+    </div>
+    <p style={{ margin: 0, fontSize: 26, lineHeight: 1.6, color: ink.soft }}>{body}</p>
   </div>
 );
 
@@ -625,12 +682,99 @@ const P22: Page = () => (
   </Frame>
 );
 
-const KE1: Page = () => <FullImg src={keGugong1} alt={"柯姵綺 故宮走讀"} />;
-const KE2: Page = () => <FullImg src={keGugong2} alt={"柯姵綺 故宮走讀"} />;
-const KE3: Page = () => <FullImg src={keGugong3} alt={"柯姵綺 故宮走讀"} />;
-const KE4: Page = () => <FullImg src={keGugong4} alt={"柯姵綺 故宮走讀"} />;
-const KE5: Page = () => <FullImg src={keGugong5} alt={"柯姵綺 故宮走讀"} />;
-const KE6: Page = () => <FullImg src={keGugong6} alt={"柯姵綺 故宮走讀"} />;
+const P23: Page = () => (
+  <Frame title={"06 故宮走讀"}>
+    <div
+      style={{
+        height: '100%',
+        display: 'grid',
+        gridTemplateColumns: '1fr 720px',
+        gap: 56,
+      }}
+    >
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 22,
+          justifyContent: 'center',
+        }}
+      >
+        <Note
+          heading={"展場怎麼帶我看畫"}
+          body={
+            "展場把畫作局部放大，旁邊標出「對比」與「均衡」。順著標示看回原作，才發現第一眼看到哪裡，和畫家怎麼安排畫面有關。"
+          }
+        />
+        <Note
+          heading={"山水長卷裡的留白"}
+          body={
+            "樹林和山石畫得很密，旁邊卻留了大片水面；目光到了空白處就慢下來，才注意到岸邊那個小小的釣魚人。"
+          }
+        />
+        <Note
+          heading={"《寫生冊》與《養心》"}
+          body={
+            "蔬果一大一小、一紅一綠，視線會在兩邊來回；文殊像的大小和位置，決定我先看哪一幅、在哪一幅停得比較久。"
+          }
+        />
+        <div
+          style={{
+            borderLeft: '6px solid var(--osd-accent)',
+            background: ink.panel,
+            borderRadius: 4,
+            padding: '18px 24px',
+            fontSize: 26,
+            lineHeight: 1.6,
+            color: ink.soft,
+          }}
+        >
+          {
+            "留白和小細節會改變我看畫的速度。下次看一幅畫，我會先留意視線落在哪裡，再回頭找是什麼把它帶過去。"
+          }
+        </div>
+      </div>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: '352px 352px',
+          gridTemplateRows: '340px 340px',
+          gap: 16,
+          alignContent: 'center',
+        }}
+      >
+        <Crop
+          src={keGugong1}
+          alt={"故宮展場看畫"}
+          region={{ x: 824, y: 59, w: 1035, h: 962 }}
+          width={352}
+          height={340}
+        />
+        <Crop
+          src={keGugong3}
+          alt={"山水長卷裡的留白"}
+          region={{ x: 108, y: 239, w: 1703, h: 539 }}
+          width={352}
+          height={340}
+        />
+        <Crop
+          src={keGugong4}
+          alt={"寫生冊裡的蔬果"}
+          region={{ x: 107, y: 265, w: 1021, h: 652 }}
+          width={352}
+          height={340}
+        />
+        <Crop
+          src={keGugong5}
+          alt={"養心展場裡的文殊像"}
+          region={{ x: 108, y: 267, w: 864, h: 656 }}
+          width={352}
+          height={340}
+        />
+      </div>
+    </div>
+  </Frame>
+);
 
 const P24: Page = () => (
   <Frame title={"07 課程回顧"}>
@@ -1080,10 +1224,70 @@ const FullImg = ({ src, alt = '期末報告' }: { src: string; alt?: string }) =
   </div>
 );
 
-const G1: Page = () => <FullImg src={guo1} />;
-const G2: Page = () => <FullImg src={guo2} />;
-const G3: Page = () => <FullImg src={guo3} />;
-const G4: Page = () => <FullImg src={guo4} />;
+const P44: Page = () => (
+  <Frame title={"03 拍賣模擬"}>
+    <div
+      style={{
+        height: '100%',
+        display: 'grid',
+        gridTemplateColumns: '600px 1fr',
+        gap: 64,
+        alignItems: 'center',
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <Crop
+          src={guo3}
+          alt={"ROLEX COSMOGRAPH DAYTONA 陶瓷計速外圈錶面"}
+          region={{ x: 1058, y: 236, w: 640, h: 620 }}
+          width={600}
+          height={600}
+        />
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+        <div style={{ fontSize: 24, letterSpacing: '0.16em', color: ink.muted }}>
+          拍賣品・LOT 888
+        </div>
+        <div
+          style={{
+            fontSize: 44,
+            fontWeight: 800,
+            lineHeight: 1.18,
+            letterSpacing: '0.01em',
+            color: 'var(--osd-accent)',
+          }}
+        >
+          ROLEX
+          <br />
+          COSMOGRAPH DAYTONA
+        </div>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: 18 }}>
+          <span style={{ fontSize: 68, fontWeight: 800, color: 'var(--osd-accent)' }}>
+            US$17.8M
+          </span>
+          <span style={{ fontSize: 23, color: ink.muted }}>Paul Newman 藏錶拍賣成交價</span>
+        </div>
+        <p style={{ margin: 0, fontSize: 26, lineHeight: 1.6, color: ink.soft }}>
+          {"起標價 US$100,000。Cerachrom 陶瓷計速外圈可精準測算最高時速 400 公里，高對比三眼計時盤讓讀時更清楚。"}
+        </p>
+        <div
+          style={{
+            borderLeft: '6px solid var(--osd-accent)',
+            background: ink.panel,
+            borderRadius: 4,
+            padding: '16px 24px',
+            fontSize: 26,
+            lineHeight: 1.6,
+            color: ink.soft,
+          }}
+        >
+          {"收藏價值：極致稀缺、名人傳奇光環，加上超卓的精密工藝。"}
+        </div>
+      </div>
+    </div>
+  </Frame>
+);
+
 const G5: Page = () => <FullImg src={guo5} />;
 const G6: Page = () => <FullImg src={guo6} />;
 const G7: Page = () => <FullImg src={guo7} />;
@@ -1283,12 +1487,7 @@ export default [
   P20,
   P21,
   P22,
-  KE1,
-  KE2,
-  KE3,
-  KE4,
-  KE5,
-  KE6,
+  P23,
   P24,
   P25,
   P26,
@@ -1309,10 +1508,7 @@ export default [
   P41,
   P42,
   P43Divider,
-  G1,
-  G2,
-  G3,
-  G4,
+  P44,
   G5,
   G6,
   G7,

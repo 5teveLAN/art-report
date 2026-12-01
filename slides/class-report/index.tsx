@@ -11,6 +11,12 @@ import linYurenArtifact from "./assets/lin-yuren-artifact.jpg";
 import linYurenFacsimile from "./assets/lin-yuren-facsimile.jpg";
 import keWunv from "./assets/ke-wunv.jpg";
 import keWunvFacsimile from "./assets/ke-wunv-facsimile.jpg";
+import keGugong1 from "./assets/ke-gugong-01.jpg";
+import keGugong2 from "./assets/ke-gugong-02.jpg";
+import keGugong3 from "./assets/ke-gugong-03.jpg";
+import keGugong4 from "./assets/ke-gugong-04.jpg";
+import keGugong5 from "./assets/ke-gugong-05.jpg";
+import keGugong6 from "./assets/ke-gugong-06.jpg";
 import keVase from "./assets/ke-vase.jpg";
 import guo1 from "./assets/guo-01.jpg";
 import guo2 from "./assets/guo-02.jpg";
@@ -619,25 +625,12 @@ const P22: Page = () => (
   </Frame>
 );
 
-const P23: Page = () => (
-  <Frame title={"06 故宮走讀"}>
-    <div
-      aria-hidden
-      style={{
-        position: 'absolute',
-        right: -20,
-        bottom: -80,
-        fontSize: 420,
-        fontWeight: 800,
-        lineHeight: 1,
-        letterSpacing: '-0.04em',
-        color: '#f1e9da',
-      }}
-    >
-      06
-    </div>
-  </Frame>
-);
+const KE1: Page = () => <FullImg src={keGugong1} alt={"柯姵綺 故宮走讀"} />;
+const KE2: Page = () => <FullImg src={keGugong2} alt={"柯姵綺 故宮走讀"} />;
+const KE3: Page = () => <FullImg src={keGugong3} alt={"柯姵綺 故宮走讀"} />;
+const KE4: Page = () => <FullImg src={keGugong4} alt={"柯姵綺 故宮走讀"} />;
+const KE5: Page = () => <FullImg src={keGugong5} alt={"柯姵綺 故宮走讀"} />;
+const KE6: Page = () => <FullImg src={keGugong6} alt={"柯姵綺 故宮走讀"} />;
 
 const P24: Page = () => (
   <Frame title={"07 課程回顧"}>
@@ -1071,11 +1064,11 @@ const P43Divider: Page = () => (
   </div>
 );
 
-const FullImg = ({ src }: { src: string }) => (
+const FullImg = ({ src, alt = '期末報告' }: { src: string; alt?: string }) => (
   <div style={fill}>
     <img
       src={src}
-      alt="郭哲旭 期末報告"
+      alt={alt}
       style={{
         position: 'absolute',
         inset: 0,
@@ -1290,7 +1283,12 @@ export default [
   P20,
   P21,
   P22,
-  P23,
+  KE1,
+  KE2,
+  KE3,
+  KE4,
+  KE5,
+  KE6,
   P24,
   P25,
   P26,

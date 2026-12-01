@@ -37,10 +37,20 @@ jobs:
 
       - run: npm run build
 
-      # Pages 不支援 SPA rewrite；直接開 /s/class-report 或重新整理時靠 404.html
-      # 回到 index.html，再由 React Router 接手。
-      - name: SPA fallback
-        run: cp dist/index.html dist/404.html
+      # Pages 不支援 SPA rewrite，所以把 app shell 複製成：
+      #   404.html               → 任何未預期的路徑都還能回到 app
+      #   s/<id>/index.html      → /s/class-report 這種直接連結回 200 而不是 404
+      #   s/<id>/presenter/...   → 講者視窗同理
+      - name: SPA fallback + direct-link entry points
+        run: |
+          cp dist/index.html dist/404.html
+          for dir in slides/*/; do
+            id=$(basename "$dir")
+            mkdir -p "dist/s/$id/presenter"
+            cp dist/index.html "dist/s/$id/index.html"
+            cp dist/index.html "dist/s/$id/presenter/index.html"
+            echo "entry: /s/$id"
+          done
 
       - uses: actions/configure-pages@v5
 

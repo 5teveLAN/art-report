@@ -16,6 +16,8 @@ import keGugong3 from "./assets/ke-gugong-03.jpg";
 import keGugong4 from "./assets/ke-gugong-04.jpg";
 import keGugong5 from "./assets/ke-gugong-05.jpg";
 import keVase from "./assets/ke-vase.jpg";
+import keBaobichen from "./assets/ke-baobichen.jpg";
+import keMonet from "./assets/ke-monet.jpg";
 import guo3 from "./assets/guo-03.jpg";
 import guo5 from "./assets/guo-05.jpg";
 import guo6 from "./assets/guo-06.jpg";
@@ -84,7 +86,7 @@ const PageNo = () => {
   );
 };
 
-const Frame = ({ title, children }: { title: string; children?: ReactNode }) => (
+const Frame = ({ title, titleSize = 46, children }: { title: string; titleSize?: number; children?: ReactNode }) => (
   <div style={fill}>
     <div
       style={{
@@ -107,7 +109,7 @@ const Frame = ({ title, children }: { title: string; children?: ReactNode }) => 
         top: 100,
         paddingLeft: 24,
         borderLeft: '8px solid var(--osd-accent)',
-        fontSize: 46,
+        fontSize: titleSize,
         fontWeight: 700,
         lineHeight: 1.32,
         letterSpacing: '0.02em',
@@ -870,41 +872,43 @@ const P24: Page = () => (
 
 const P25: Page = () => (
   <Frame title={"08 自主學習／包弼臣"}>
-    <div
-      aria-hidden
-      style={{
-        position: 'absolute',
-        right: -20,
-        bottom: -80,
-        fontSize: 420,
-        fontWeight: 800,
-        lineHeight: 1,
-        letterSpacing: '-0.04em',
-        color: '#f1e9da',
-      }}
-    >
-      08
-    </div>
+    <Two media={<Shot src={keBaobichen} alt={"包弼臣書法作品"} maxHeight={700} />}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 18,
+          fontSize: 26,
+          lineHeight: 1.7,
+          whiteSpace: 'pre-line',
+        }}
+      >
+          <p style={{ margin: 0 }}>{"欣賞包弼臣的書法作品後，我覺得他的字給人一種非常有力量的感覺。與一般比較工整、秀氣的書法不同，他的筆畫看起來厚重有力，字體結構也很有特色，讓人能感受到書法藝術的獨特魅力。一開始看到他的作品時，可能會覺得字體比較奔放，不像平常看到的文字那麼容易閱讀，但仔細觀察後，會發現每一筆都有自己的特色，整體看起來也有一種特別的美感。"}</p>
+          <p style={{ margin: 0 }}>{"我認為書法不只是把文字寫得漂亮，更重要的是透過筆畫表現出個人的風格與情感。包弼臣的作品讓我了解到，即使是相同的文字，不同的書法家也能寫出完全不同的感覺。從他的作品中，我也看見傳統書法不只是單純的文字紀錄，而是一種需要長時間練習與累積的藝術。"}</p>
+          <p style={{ margin: 0 }}>{"透過這次欣賞，我發現自己以前對書法的認識比較有限，通常只會注意字寫得漂不漂亮，卻很少去觀察筆畫的粗細、力道和整體結構。這次讓我學會用不同的角度欣賞書法，也讓我體會到藝術不一定要符合大眾認為的標準，每個人都可以透過自己的方式展現特色。我覺得這也是傳統藝術值得被保存和傳承的原因。"}</p>
+      </div>
+    </Two>
   </Frame>
 );
 
 const P26: Page = () => (
-  <Frame title={"09 自主學習／畫家、作品"}>
-    <div
-      aria-hidden
-      style={{
-        position: 'absolute',
-        right: -20,
-        bottom: -80,
-        fontSize: 420,
-        fontWeight: 800,
-        lineHeight: 1,
-        letterSpacing: '-0.04em',
-        color: '#f1e9da',
-      }}
-    >
-      09
-    </div>
+  <Frame title={"09 自主學習／畫家、作品／莫內《日出印象》"}>
+    <Two media={<Shot src={keMonet} alt={"莫內 日出印象"} maxHeight={700} />}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 22,
+          fontSize: 30,
+          lineHeight: 1.7,
+          whiteSpace: 'pre-line',
+        }}
+      >
+          <p style={{ margin: 0 }}>{"Claude Monet《Impression, soleil levant／日出印象》"}</p>
+          <p style={{ margin: 0 }}>{"欣賞莫內的《日出印象》後，我覺得這幅畫給人一種很舒服、平靜的感覺。畫中描繪太陽從海面升起，橘紅色的太陽與周圍藍灰色的景色形成鮮明對比，讓整幅畫看起來很有層次。雖然畫中的船隻、海面和天空沒有非常清楚的輪廓，但反而讓人感受到清晨光線和水面波動的變化。"}</p>
+          <p style={{ margin: 0 }}>{"我認為這幅畫最特別的地方，就是畫家沒有追求每個細節都十分精確，而是透過色彩和筆觸呈現當下的景象。透過這幅作品，我了解到藝術不一定要畫得很寫實，也能帶給觀賞者不同的感受，讓我對印象派有更深的認識。"}</p>
+      </div>
+    </Two>
   </Frame>
 );
 
@@ -1516,7 +1520,7 @@ const P57: Page = () => (
 );
 
 const P58: Page = () => (
-  <Frame title={"10 工作分配表"}>
+  <Frame title={"10 工作分配表"} titleSize={88}>
     <div
       style={{
         display: 'flex',

@@ -5,6 +5,8 @@ import xiaoAe1 from "./assets/xiao-ae1.png";
 import xiaoPoloTang from "./assets/xiao-polo-tang.png";
 import xiaoPoloFacsimile from "./assets/xiao-polo-facsimile.png";
 import xiaoClassReview from "./assets/xiao-class-review.jpg";
+import xiaoGugongArch from "./assets/xiao-gugong-arch.jpg";
+import xiaoGugongCrowd from "./assets/xiao-gugong-crowd.jpg";
 import baoBichenCalligraphy from "./assets/bao-bichen-calligraphy.png";
 import songHuizongAutumn from "./assets/song-huizong-autumn.png";
 import linYurenArtifact from "./assets/lin-yuren-artifact.jpg";
@@ -376,9 +378,22 @@ const P05: Page = () => (
 
 const P06: Page = () => (
   <Frame title={"05 仿古說明"}>
-    <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <Shot src={xiaoPoloFacsimile} alt={"仿古 馬球圖"} maxHeight={700} />
-    </div>
+    <Two media={<Shot src={xiaoPoloFacsimile} alt={"仿古 馬球圖"} maxHeight={660} />}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 30,
+          fontSize: 28,
+          lineHeight: 1.62,
+          whiteSpace: 'pre-line',
+        }}
+      >
+          <p style={{ margin: 0 }}>{"這次仿古用補漆筆。筆頭硬、出水量大，用力一點就是又黑又粗的線，想畫細得把筆提得很高，粗細幾乎沒辦法像毛筆那樣隨力道變化。原本想做出帶書法筆意的效果，結果只得到一堆硬邊線條，才體會到媒材會限制也形塑表現方式。"}</p>
+          <p style={{ margin: 0 }}>{"下筆前先用鉛筆打底稿，反覆調整馬的比例與四肢姿態，也修人的關節角度和扭轉，想留住馬蓄力待發的強壯感與人輕快的動作。底稿比上色更花時間，但比例對了，後面才不會補救得很突兀。"}</p>
+          <p style={{ margin: 0 }}>{"補漆筆幾乎沒有深淺，一筆下去就是實心的黑。既然「畫了就是畫了」，就先決定哪些細節要留、哪些要捨：用疏密、留白和線條方向代替明暗。這和書法很像——好字不是把每一筆寫滿，而是懂得在哪裡收、在哪裡放。"}</p>
+      </div>
+    </Two>
   </Frame>
 );
 
@@ -386,40 +401,57 @@ const P07: Page = () => (
   <Frame title={"06 故宮走讀"}>
     <div
       style={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 24,
-        fontSize: 36,
-        lineHeight: 1.75,
-        whiteSpace: 'pre-line',
+        display: 'grid',
+        gridTemplateColumns: '600px 1fr',
+        gap: 64,
+        height: '100%',
+        alignItems: 'center',
       }}
     >
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 24, alignItems: 'center' }}>
+        <Shot src={xiaoGugongArch} alt={"DSCF3459 故宮「天下為公」牌樓"} maxHeight={330} />
+        <Shot src={xiaoGugongCrowd} alt={"DSCF3492 展櫃前的觀眾"} maxHeight={330} />
+        <p style={{ margin: 0, fontSize: 18, lineHeight: 1.5, color: ink.muted, textAlign: 'center' }}>{'上：「天下為公」牌樓與背後的故宮；下：展櫃前欣賞翠玉白菜的民眾。'}</p>
+      </div>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 14,
+          fontSize: 25,
+          lineHeight: 1.55,
+          whiteSpace: 'pre-line',
+        }}
+      >
           <p style={{ margin: 0 }}>{"以前都是看西洋美術和當代藝術居多，從來沒有接觸過中國美術，去參觀故宮博物院是一個重要的起點。"}</p>
-          <p style={{ margin: 0 }}>{"參訪後，我發現故宮和其他美術館有巨大的差異，對我來說有以下三點特別的意義："}</p>
-          <ol style={{ margin: 0, paddingLeft: 52, listStyleType: 'decimal', listStylePosition: 'outside', display: 'flex', flexDirection: 'column', gap: 18 }}>
-            <li>{"自己國家的藝術文化：之前看到的西洋美術都是來自世界各地，唯有故宮收藏的是自己國家五千年的藝術文化。"}</li>
-            <li>{"代表國家的歷史：這些文物反映了中華民族的一切，如山水景色、娛樂與祭祀活動等。西周毛公鼎象徵國家統治的正當性；從南北宋畫風的差異可以隱約看出國難對於人民心中的轉變。"}</li>
-            <li>{"從宮廷中解放出來：以前這些文物都是供皇帝欣賞。滿清被推翻後，宮殿已成過去式，所有的文物變成人類資產，不論男女老少都可以欣賞。是國家走入共和的象徵。"}</li>
+          <p style={{ margin: 0 }}>{"參訪後，我發現故宮和其他美術館有巨大的差異，有三點特別的意義："}</p>
+          <ol style={{ margin: 0, paddingLeft: 40, listStyleType: 'decimal', listStylePosition: 'outside', display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <li>{"自己國家的藝術文化：之前看到的西洋美術都來自世界各地，唯有故宮收藏的是自己國家五千年的藝術文化。"}</li>
+            <li>{"代表國家的歷史：文物反映中華民族的一切，如山水景色、娛樂與祭祀活動等。西周毛公鼎象徵統治的正當性；南北宋畫風的差異可以隱約看出國難對人民心中的轉變。"}</li>
+            <li>{"從宮廷中解放出來：以前這些文物都是供皇帝欣賞。滿清被推翻後，宮殿已成過去式，所有文物變成人類資產，不論男女老少都可以欣賞，是國家走入共和的象徵。"}</li>
           </ol>
-          <p style={{ margin: 0 }}>{"況且這些文物歷經了八國聯軍、日軍侵華等災難，是前人很努力保護下來的，歷經波折輾轉來到台北故宮，實屬特別珍貴。"}</p>
+          <p style={{ margin: 0 }}>{"況且這些文物歷經八國聯軍、日軍侵華等災難，是前人很努力保護下來的，輾轉來到台北故宮，實屬特別珍貴。"}</p>
+      </div>
     </div>
   </Frame>
 );
 
 const P08: Page = () => (
-  <Frame title={"07 課程回顧"}>
+  <Frame title={"07 課程回顧／I wish I like"}>
     <Two media={<Shot src={xiaoClassReview} alt={"IMG_20261130_020048_571"} maxHeight={700} />}>
       <div
         style={{
           display: 'flex',
           flexDirection: 'column',
-          gap: 22,
-          fontSize: 34,
-          lineHeight: 1.7,
+          gap: 26,
+          fontSize: 27,
+          lineHeight: 1.6,
           whiteSpace: 'pre-line',
         }}
       >
-          <p style={{ margin: 0 }}>{"AI 時代，我們可以看到很多長一樣 AI 作品，令人看得很膩。被稱為 AI Slop。\n來上這堂課就是為了發現美，臨摹美，發展出自己的風格。"}</p>
+          <p style={{ margin: 0 }}>{"這是老師送我的書法。剛拿到時，紙上只有一個字、大部分是留白，我一直在找它「想表達什麼」，反而覺得單調。過了一段時間再看，把它擺在其他印刷字體旁邊比較，才發現線條有一種安靜的力量，比例也很舒服，那種美感是慢慢浮現的。"}</p>
+          <p style={{ margin: 0 }}>{"後來注意到這個字是「草」，想像就停不下來：是「疾風知勁草」的堅韌，還是「草書」的奔放？同一個字放在不同語境裡，氣質就完全不同，這個空間其實是留給觀者自己填的。"}</p>
+          <p style={{ margin: 0 }}>{"所以只要有心，處處都能欣賞、培養美感。"}</p>
       </div>
     </Two>
   </Frame>
@@ -427,9 +459,22 @@ const P08: Page = () => (
 
 const P09: Page = () => (
   <Frame title={"08 自主學習／包弼臣"}>
-    <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <Shot src={baoBichenCalligraphy} alt={"file-20261130015351910"} maxHeight={700} />
-    </div>
+    <Two media={<Shot src={baoBichenCalligraphy} alt={"file-20261130015351910"} maxHeight={660} />}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 26,
+          fontSize: 27,
+          lineHeight: 1.6,
+          whiteSpace: 'pre-line',
+        }}
+      >
+          <p style={{ margin: 0 }}>{"同樣都是「歪」，卻可以歪得完全不一樣。平常寫的字是控制不住的歪，該收的沒收、該正的地方軟掉，整排看下來頭重腳輕，只是一種還沒練好的鬆散。"}</p>
+          <p style={{ margin: 0 }}>{"可是他的每一筆都不在格子中間，有的往左斜、有的往右倒，湊在一起卻有一種穩定感，像是每個字都在撐著旁邊那個字，留白和筆畫剛剛好。他的歪不是隨機的，而是順著筆勢走，實處和大留白交替，整張紙才有呼吸。"}</p>
+          <p style={{ margin: 0 }}>{"真正難的不是寫得正、像印刷體，而是知道什麼時候歪、歪多少才好看，什麼時候該收、該放。這種「剛剛好的不整齊」，就是我在欣賞作品時學到最重要的一件事。"}</p>
+      </div>
+    </Two>
   </Frame>
 );
 

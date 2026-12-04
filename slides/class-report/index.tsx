@@ -1471,7 +1471,7 @@ const P52: Page = () => (
 const P53: Page = () => (
   <Frame title={"04 05 文物溯源&仿古說明"}>
     <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <Shot src={linYikuanCopy} alt={"1795972886668"} maxHeight={700} />
+      <Shot src={linYikuanCopy} alt={"唐代彩繪仕女俑溯源；左為林宜寬臨摹、右為原件圖像"} maxHeight={700} />
     </div>
   </Frame>
 );
@@ -1500,22 +1500,74 @@ const P54: Page = () => (
   </Frame>
 );
 
-const P55: Page = () => (
+const P55Review: Page = () => (
   <Frame title={"07 課程回顧"}>
     <div
-      aria-hidden
       style={{
-        position: 'absolute',
-        right: -20,
-        bottom: -80,
-        fontSize: 420,
-        fontWeight: 800,
-        lineHeight: 1,
-        letterSpacing: '-0.04em',
-        color: '#f1e9da',
+        height: 490,
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        gap: 40,
+        position: 'relative',
+        // Frame 內容區實際只佔 100% 的 70%，放大到 1/0.7 讓 34px 字與其他頁一致
+        transform: 'scale(1.4286)',
+        transformOrigin: 'top left',
+        width: '70%',
       }}
     >
-      07
+      <div
+        aria-hidden
+        style={{
+          position: 'absolute',
+          right: -20,
+          bottom: -20,
+          fontSize: 300,
+          fontWeight: 800,
+          lineHeight: 1,
+          letterSpacing: '-0.04em',
+          color: '#f1e9da',
+          zIndex: 0,
+        }}
+      >
+        07
+      </div>
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'baseline',
+          gap: 28,
+          paddingBottom: 18,
+          borderBottom: `1px solid ${ink.rule}`,
+          position: 'relative',
+          zIndex: 1,
+        }}
+      >
+        <span style={{ fontSize: 26, letterSpacing: '0.18em', color: 'var(--osd-accent)', opacity: 0.8 }}>
+          藝術美感課程心得
+        </span>
+        <span style={{ fontSize: 22, letterSpacing: '0.08em', color: ink.muted }}>12423113 林宜寬</span>
+      </div>
+      <p style={{ margin: 0, fontSize: 34, lineHeight: 1.9, color: ink.soft, textAlign: 'justify', position: 'relative', zIndex: 1 }}>
+        {"透過這堂藝術美感課，我學會用更慢、更細膩的方式觀察生活。從色彩、線條、形狀到構圖，我發現美感不只存在於畫作或展覽，也藏在教室的光影、街道的招牌與日常物件之中。課程讓我明白，美不是固定的標準，而是每個人與世界互動時產生的感受。未來我會保留好奇心，練習看見平凡事物中的獨特與美好。"}
+      </p>
+      <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', position: 'relative', zIndex: 1 }}>
+        {['色彩', '線條', '形狀', '構圖', '觀察'].map((t) => (
+          <span
+            key={t}
+            style={{
+              fontSize: 24,
+              padding: '8px 22px',
+              borderRadius: 999,
+              background: ink.panel,
+              color: 'var(--osd-accent)',
+              letterSpacing: '0.08em',
+            }}
+          >
+            {t}
+          </span>
+        ))}
+      </div>
     </div>
   </Frame>
 );
@@ -1641,7 +1693,7 @@ export default [
   P52,
   P53,
   P54,
-  P55,
+  P55Review,
   P56,
   P57,
   P58

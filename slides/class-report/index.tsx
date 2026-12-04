@@ -23,8 +23,10 @@ import keMonet from "./assets/ke-monet.jpg";
 import guo3 from "./assets/guo-03.jpg";
 import guo5 from "./assets/guo-05.jpg";
 import guo6 from "./assets/guo-06.jpg";
-import guo7 from "./assets/guo-07.jpg";
+import guo7 from "./assets/guo-gugong.jpg";
 import guo8 from "./assets/guo-08.jpg";
+import guoBaobichen from "./assets/guo-baobichen.jpg";
+import guoBaobichenBook from "./assets/guo-baobichen-book.jpg";
 import xuCoin from "./assets/xu-coin.png";
 import xuMuralMaids from "./assets/xu-mural-maids.png";
 import liJadeBeast from "./assets/li-jade-beast.png";
@@ -288,7 +290,7 @@ const P01Cover: Page = () => (
           <span>{"生科四乙 12390721 柯姵綺"}</span>
           <span>{"犯防四乙 12380461 徐尚恩"}</span>
           <span>{"應英四甲 12423033 李凱程"}</span>
-          <span>{"應英四甲12423051郭哲旭"}</span>
+          <span>{"應英四甲 12423051 郭哲旭"}</span>
           <span>{"應英四甲 12423113 林宜寬"}</span>
     </div>
   </div>
@@ -1413,9 +1415,160 @@ const P44: Page = () => (
 );
 
 const G5: Page = () => <FullImg src={guo5} />;
-const G6: Page = () => <FullImg src={guo6} />;
-const G7: Page = () => <FullImg src={guo7} />;
-const G8: Page = () => <FullImg src={guo8} />;
+
+/* 05 之後其實是「04 文物溯源」（趙逸公墓壁畫）：左邊放仿作與原作對照，右邊說明 */
+const G4: Page = () => (
+  <Frame title={"04 文物溯源"}>
+    <div style={{ height: '100%', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 56, alignItems: 'center' }}>
+      <div style={{ display: 'flex', justifyContent: 'center' }}><Shot src={guo6} alt={"趙逸公墓壁畫與時世妝說明"} maxHeight={700} /></div>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 14,
+          fontSize: 23,
+          lineHeight: 1.6,
+          whiteSpace: 'pre-line',
+        }}
+      >
+        <div style={{ fontSize: 21, letterSpacing: '0.12em', color: ink.muted }}>
+          {"唐代 趙逸公墓壁畫・時世妝"}
+        </div>
+        <p style={{ margin: 0 }}>
+          {"壁畫出土於河南安陽唐代趙逸公墓（大和三年，公元 829 年），出土後送往洛陽古墓博物館修復十餘年，現主要展出於安陽博物館與洛陽古墓博物館。"}
+        </p>
+        <p style={{ margin: 0 }}>
+          {"圖中女子呈晚唐極具代表性的「時世妝」：八字眉（啼眉）眉尖上翹、眉梢下撇，形似悲泣；面頰上的紅色斜線（斜紅）與赭面，受吐蕃風俗影響，體現華夏與邊疆文化的交流；烏唇以膏注唇，呈現灰暗的色澤；頭頂則是樸素的圓髻椎髻、不施朱粉，刻意營造出帶有憂愁感的面容。"}
+        </p>
+        <p style={{ margin: 0, color: ink.muted, fontSize: 21 }}>
+          {"白居易《時世妝》：「雙眉畫作八字低……妝成盡似含悲啼。」"}
+        </p>
+      </div>
+    </div>
+  </Frame>
+);
+
+const G7: Page = () => (
+  <Frame title={"07 課程回顧"}>
+    <Two media={<Shot src={guoBaobichenBook} alt={"《北魏石門銘》石刻拓片書"} maxHeight={560} />}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 16,
+          fontSize: 21,
+          lineHeight: 1.5,
+          whiteSpace: 'pre-line',
+        }}
+      >
+        <p style={{ margin: 0 }}>
+          {"這學期的「藝術與美感」課，帶我看了好多以前沒碰過、也沒想到會覺得有趣的東西，從古畫、書法一路看到名錶。最大的改變是，我不再覺得藝術只是課本上的死知識，而是開始會去注意作品裡藏的細節，還有它們跟我們日常生活的連結。"}
+        </p>
+        <p style={{ margin: 0 }}>
+          {"看古畫的時候，宋徽宗的《溪山秋色圖》最讓我改觀。以前只覺得他是個愛寫字、把國家搞砸的皇帝，結果看到他像「天下一人」的花押跟印章，突然覺得這個人還滿有個性、甚至有點在耍帥。而且畫的右邊淡淡的、空空的，有種很安靜的感覺。平常每天被考試跟作業追著跑，看著那片留白，真的會覺得心裡安靜一下——原來幾百年前古人想放空、想偷懶的心情，跟我們現在想放假一模一樣。後來看丁觀鵬摹顧愷之的《洛神圖》，也學到看畫可以先找主角，再看大小、顏色跟位置，慢慢看出構圖的平衡跟舒服的配色。"}
+        </p>
+        <p style={{ margin: 0 }}>
+          {"除了看畫，我也去研究了晚清書法家包弼臣，還自己拿毛筆試著寫寫看。以前總覺得書法就是把字寫得很整齊，但包弼臣的字把北碑那種很硬、很有力的感覺，跟南帖比較順的感覺合在一起，線條很有力量又不會太死板。自己磨墨、拿毛筆的時候，才發現要控制力道其實沒那麼容易；不過在一直滑手機、趕進度的生活裡，靜下來專心寫字真的會讓腦袋比較沉澱，也想到學東西要先打好底子，再慢慢找出自己的樣子。"}
+        </p>
+        <p style={{ margin: 0 }}>
+          {"這門課不只聊古人，也聊到像勞力士迪通拿（Rolex Daytona）這種現代名錶。聽完才知道，它不只是好看或很貴而已：外圈可以算賽車速度，錶盤黑白對比也很清楚，再加上機芯厲害、數量少又有傳奇故事，才會變成大家搶著收藏的經典。"}
+        </p>
+        <p style={{ margin: 0, color: ink.muted }}>
+          {"總結來說，這學期上完這門課，我發現美不一定都很複雜，有時候是一幅安靜的畫、一筆認真的字，或是一只做得很精細的手錶。最重要的是，在忙碌的日子裡，我多了一種可以讓自己慢下來、好好看東西的方式。"}
+        </p>
+      </div>
+    </Two>
+  </Frame>
+);
+
+/* 08 包弼臣：放大的行草卷（素材取自 `包弼臣.pdf` 的石刻／行書局部） */
+const G8New: Page = () => (
+  <Frame title={"08 自主學習／包弼臣"}>
+    <div
+      style={{
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        gap: 30,
+      }}
+    >
+      <div style={{ display: 'grid', gridTemplateColumns: '760px 1fr', gap: 56, alignItems: 'center' }}>
+        <Shot src={guoBaobichen} alt={"包弼臣 行書卷（局部）與文房用具"} maxHeight={470} />
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div style={{ fontSize: 23, letterSpacing: '0.16em', color: ink.muted }}>
+            包弼臣（1831—1917）· 晚清三大碑派名家
+          </div>
+          <p style={{ margin: 0, fontSize: 26, lineHeight: 1.55, color: ink.soft }}>
+            {"世稱「包體」：以魏碑的方折骨架起筆，再摻入南帖的流暢氣韻，北碑的「硬」與南帖的「順」合成一路，成就「剛柔並濟」。"}
+          </p>
+        </div>
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 32 }}>
+        {[
+          {
+            h: '學習心得（一）：剛柔並濟',
+            b: '北碑的雄強骨架，加上南帖的血肉韻味，讓我徹底改變了對傳統書法「只是工整寫字」的刻板印象。字既能刻，也能流動。',
+          },
+          {
+            h: '學習心得（二）：靜心與創新',
+            b: '親手研墨、抄起毛筆寫字，在求快求複製的時代裡，反而體會到「慢下來」的珍貴。包體師古而不泥古，提醒我先打好基礎，再長出自己。',
+          },
+          {
+            h: '從金石到筆墨',
+            b: '臨摹時一再提醒自己「領會白黑」，讓線條不必完全對稱，留白處的呼吸感與實處同樣重要。',
+          },
+        ].map((c) => (
+          <div
+            key={c.h}
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 10,
+              padding: '22px 26px',
+              background: ink.panel,
+              borderLeft: '6px solid var(--osd-accent)',
+              borderRadius: 4,
+            }}
+          >
+            <div style={{ fontSize: 25, fontWeight: 700, color: 'var(--osd-accent)' }}>{c.h}</div>
+            <p style={{ margin: 0, fontSize: 21, lineHeight: 1.55, color: ink.soft }}>{c.b}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </Frame>
+);
+
+const G8: Page = () => (
+  <Frame title={"06 故宮走讀"}>
+    <Two media={<Shot src={guo7} alt={"故宮走讀：溪山秋色圖展示"} maxHeight={640} />}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 14,
+          fontSize: 23,
+          lineHeight: 1.55,
+          whiteSpace: 'pre-line',
+        }}
+      >
+        <p style={{ margin: 0, color: ink.muted, fontSize: 19, letterSpacing: '0.04em' }}>
+          {"書法展區「武將宣威」／宋人《平疇呼犢》特展／山水畫大圖與數位展屏"}
+        </p>
+        <p style={{ margin: 0 }}>
+          {"這次參訪國立故宮博物院是一趟充滿文化與美學洗禮的旅程。走進展覽廳，近距離欣賞歷史悠久的珍貴文物與名家書畫，讓我深刻感受到古代藝術家極致的工藝與情懷。在書法展區中，看到了氣勢磅礴的筆墨線條，文字間洋溢著強烈的生命力與節奏感；而在宋人《平疇呼犢》等經典畫作前，細膩的筆觸描繪出田園鄉野間溫馨動人的母子情深，讓人彷彿穿越時空，親臨古人的生活場景。"}
+        </p>
+        <p style={{ margin: 0 }}>
+          {"除了傳統卷軸展出外，展覽結合了現代照明與大螢幕數位展示，使山水畫的層次與墨色變化表現得更加生動清晰。這次參觀不僅拓展了我的文化視野，也讓我體會到古人如何將自然體悟與個人情感融於筆墨之中。這是一次非常難得且收穫豐富的觀展體驗，未來也希望有更多機會深度探索故宮的豐富藏品。"}
+        </p>
+        <p style={{ margin: 0, color: ink.muted }}>
+          {"觀展總結：透過親身走訪故宮展廳，近距離觀賞書法與宋代墨寶，深刻體驗古典藝術的韻味與歷史沉澱，獲益良多。"}
+        </p>
+      </div>
+    </Two>
+  </Frame>
+);
 
 const P51Divider: Page = () => (
   <div
@@ -1686,9 +1839,10 @@ export default [
   P43Divider,
   P44,
   G5,
-  G6,
-  G7,
+  G4,
   G8,
+  G7,
+  G8New,
   P51Divider,
   P52,
   P53,

@@ -299,8 +299,20 @@ const P01Cover: Page = () => (
 const P02Intro: Page = () => (
   <Frame title={"02 前言與動機"}>
     <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center' }}>
-      <div style={{ maxWidth: 1560, fontSize: 44, lineHeight: 1.7, color: ink.soft, whiteSpace: 'pre-line' }}>
-          <p style={{ margin: 0 }}>{"AI 時代，我們可以看到很多長一樣 AI 作品，令人看得很膩。被稱為 AI Slop。\n來上這堂課就是為了發現美，臨摹美，發展出自己的風格。"}</p>
+      <div
+        style={{
+          maxWidth: 1500,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 28,
+          fontSize: 34,
+          lineHeight: 1.75,
+          color: ink.soft,
+        }}
+      >
+          <p style={{ margin: 0 }}>{"AI 時代，只要幾句提示詞，幾秒鐘就能生成一張看起來還不錯的圖。但看久了會發現，它們驚人地相似：同樣的光線、同樣的構圖、同樣完美卻空洞的表情，網路上把這種大量生產、彼此複製的作品稱為 AI Slop。"}</p>
+          <p style={{ margin: 0 }}>{"上這堂課之前，我們對「美」的想像很模糊：知道什麼好看，卻說不出為什麼好看。從拍賣模擬、文物溯源、仿古臨摹，到故宮走讀與自主學習，我們練習把眼睛放慢，看一筆線條怎麼轉折、一塊顏色怎麼過渡。原來美不是靈感忽然降臨，而是可以被觀察、被分析、被練習的。"}</p>
+          <p style={{ margin: 0 }}>{"臨摹也不是抄襲，而是把前人的判斷力借來用一次。手真的跟著筆走過一遍，才明白風格是無數次取捨留下的痕跡。在 AI 隨手可得的時代，這堂課想做的事很簡單：學會發現美，長出自己的樣子。"}</p>
       </div>
     </div>
   </Frame>
